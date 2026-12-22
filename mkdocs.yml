@@ -1,0 +1,34 @@
+site_name: sanecmp
+site_description: Install Sanea and Sanex, connect computers and set usage limits on your home network.
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+repo_url: https://github.com/sanecmp/saneinteg
+repo_name: sanecmp/saneinteg
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: mark.svg
+  favicon: mark.svg
+  font: false
+  palette:
+    primary: white
+    accent: teal
+  features:
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+
+plugins:
+  - search
+  - navsorted
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - toc:
+      permalink: true
