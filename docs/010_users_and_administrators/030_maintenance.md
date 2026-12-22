@@ -19,7 +19,7 @@ For local diagnostics, run `uma diag sanea` on the server or `uma diag sanex` on
 
 ## Updates
 
-Back up your data and keys first. For GitHub builds, repeat the [GitHub installation command](005_installation.md) on each computer. For PyPI releases, run `uma up sanea` on the server and `uma up sanex` on each connected computer.
+Back up your data and keys first. Then run `uma up sanea` on the server and `uma up sanex` on each connected computer.
 
 To install a published Sanex version across all allowed computers, open **Computers → Commands**, enter the exact Sanex version and select **Schedule update**. Check the results on the same page.
 
