@@ -29,6 +29,18 @@ print(parse_sync_request(message).config_ident)  # 42
 
 Use the component revisions pinned by `./repoutil.sh init`. Check them with `./repoutil.sh status`.
 
+### Sanelib releases
+
+Sanea and Sanex can ship independently. Each declares the earliest Sanelib release it needs and accepts fixes within that minor series, for example `sanecmp-sanelib>=0.2.0,<0.3`.
+
+- Use patch releases such as `0.2.1` for compatible fixes.
+- Use minor releases such as `0.3.0` for new features. Check each application before moving it to the new series.
+- Reserve `1.0.0` for the first stable contract.
+
+Keep the Python API and wire format compatible throughout the remaining `0.x` releases. Sanea and Sanex `0.1.1` already accept any Sanelib version from `0.2` up to but not including `1.0`. Older receivers reject unknown fields, so even an optional field can break synchronization if sent to them.
+
+Only add optional metadata that receivers can safely discard at the top level of `SyncRequest` or in `EnforcementFailure` and `RecoveryNotice` records. These models ignore unknown fields but still validate known ones. Keep configuration, commands, account records and usage snapshots strict.
+
 ## Sanea installation and updates
 
 UMA runs `sanea bootstrap` on first install and `sanea update-after` after each update. Both apply migrations and refresh static files and local hosts. Only `bootstrap` prompts for an administrator if none is active.
